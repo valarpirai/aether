@@ -2,6 +2,7 @@
 
 use super::value::Value;
 use std::collections::HashMap;
+use std::hash::{BuildHasherDefault, Hasher};
 use std::rc::Rc;
 
 /// Runtime error types
@@ -225,11 +226,57 @@ pub struct StackFrame {
     pub call_site_file: Option<String>,
 }
 
+/// Fast, non-cryptographic hasher for variable names.
+///
+/// Variable names come from the program source, not from untrusted input, so the
+/// DoS resistance of the default SipHash is not needed. Each 8-byte chunk is
+/// folded in with a rotate, xor, and multiply.
+#[derive(Default, Clone, Copy)]
+pub struct NameHasher {
+    hash: u64,
+}
+
+impl NameHasher {
+    const SEED: u64 = 0x517c_c1b7_2722_0a95;
+
+    /// Mixes one 64-bit word into the running hash.
+    ///
+    /// @param word the next chunk of key bytes
+    #[inline]
+    fn add(&mut self, word: u64) {
+        self.hash = (self.hash.rotate_left(5) ^ word).wrapping_mul(Self::SEED);
+    }
+}
+
+impl Hasher for NameHasher {
+    #[inline]
+    fn write(&mut self, bytes: &[u8]) {
+        for chunk in bytes.chunks(8) {
+            let mut word = [0u8; 8];
+            word[..chunk.len()].copy_from_slice(chunk);
+            self.add(u64::from_le_bytes(word));
+        }
+    }
+
+    #[inline]
+    fn write_u8(&mut self, byte: u8) {
+        self.add(u64::from(byte));
+    }
+
+    #[inline]
+    fn finish(&self) -> u64 {
+        self.hash
+    }
+}
+
+/// Variable bindings keyed by name.
+type NameMap = HashMap<String, Value, BuildHasherDefault<NameHasher>>;
+
 /// Variable environment with lexical scoping
 #[derive(Debug, Clone)]
 pub struct Environment {
     /// Variable bindings in this scope
-    values: HashMap<String, Value>,
+    values: NameMap,
     /// Parent environment (for nested scopes). Shared so that creating a call
     /// scope is O(1); writes go through `Rc::make_mut` (copy-on-write).
     parent: Option<Rc<Environment>>,
@@ -239,7 +286,7 @@ impl Environment {
     /// Create a new global environment
     pub fn new() -> Self {
         Self {
-            values: HashMap::new(),
+            values: NameMap::default(),
             parent: None,
         }
     }
@@ -255,7 +302,7 @@ impl Environment {
     /// @return a fresh empty scope whose lookups fall through to `parent`
     pub fn with_shared_parent(parent: Rc<Environment>) -> Self {
         Self {
-            values: HashMap::new(),
+            values: NameMap::default(),
             parent: Some(parent),
         }
     }
@@ -277,7 +324,7 @@ impl Environment {
     }
 
     /// Return all bindings defined directly in this (top-level) scope
-    pub fn bindings(&self) -> &HashMap<String, Value> {
+    pub fn bindings(&self) -> &NameMap {
         &self.values
     }
 
@@ -290,8 +337,8 @@ impl Environment {
 
     /// Set an existing variable's value (searches parent scopes)
     pub fn set(&mut self, name: &str, value: Value) -> Result<(), RuntimeError> {
-        if self.values.contains_key(name) {
-            self.values.insert(name.to_string(), value);
+        if let Some(slot) = self.values.get_mut(name) {
+            *slot = value;
             Ok(())
         } else if let Some(parent) = &mut self.parent {
             Rc::make_mut(parent).set(name, value)
