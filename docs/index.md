@@ -67,8 +67,8 @@ fn main() {
 ## Status
 
 - **Phase**: 5 Complete ✅
-- **Version**: 0.2.1
-- **Tests**: ~1140 passing (134 unit + ~1017 integration)
+- **Version**: 0.3.0
+- **Tests**: ~1250 passing (134 unit + ~1118 integration)
 - **Code Quality**: 0 clippy warnings
 - **Documentation**: 20+ comprehensive guides
 
@@ -244,8 +244,8 @@ MIT License — see [LICENSE](https://github.com/valarpirai/aether/blob/main/LIC
 
 ---
 
-**Last Updated**: 2026-07-24  
-**Version**: 0.2.1  
+**Last Updated**: 2026-12-13  
+**Version**: 0.3.0  
 **Status**: Active Development
 
 [View on GitHub](https://github.com/valarpirai/aether){: .btn .btn-outline}
