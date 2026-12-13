@@ -14,6 +14,8 @@ homepage = "https://valarpirai.github.io/aether/"
 documentation = "https://valarpirai.github.io/aether/"
 keywords = ["interpreter", "language", "scripting", "repl", "dynamic-typing"]
 categories = ["development-tools"]
+# Prebuilt platform binaries and Finder metadata are not source; keep them out of the crate.
+exclude = ["**/.DS_Store", "examples/plugins/*.dylib"]
 
 [dependencies]
 rustyline = { version = "12.0", features = ["derive"] }
