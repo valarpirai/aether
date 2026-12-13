@@ -15,5 +15,5 @@ Load the rule for the task at hand. Each file is self-contained.
 | Writing or fixing tests | `.claude/rules/write-tests.md` |
 | Updating documentation after a feature | `.claude/rules/update-docs.md` |
 | Creating a new documentation file | `.claude/rules/create-doc.md` |
-| Publishing a release to crates.io | `.claude/rules/publish-release.md` |
+| Publishing a release (crates.io, git tag, GitHub release) | `.claude/rules/publish-release.md` |
 | Writing any `.rs` file | `.claude/rules/rust-style.md` |
