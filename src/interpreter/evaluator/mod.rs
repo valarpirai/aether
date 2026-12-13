@@ -2,6 +2,7 @@
 
 use std::collections::HashMap;
 use std::path::PathBuf;
+use std::rc::Rc;
 use std::sync::Arc;
 
 use super::environment::{Environment, RuntimeError, StackFrame};
@@ -981,7 +982,7 @@ impl Evaluator {
                     call_site_file: self.current_file_name(),
                 });
                 let saved_env = self.environment.clone();
-                self.environment = Environment::with_parent((*closure).clone());
+                self.environment = Environment::with_shared_parent(Rc::clone(&closure));
                 let result = match self.exec_stmt_internal(&body) {
                     Ok(ControlFlow::Return(_)) | Ok(_) => Ok(()),
                     Err(e) => Err(e),

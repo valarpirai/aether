@@ -46,7 +46,7 @@ impl Evaluator {
                     call_site_file: self.current_file_name(),
                 });
                 // Swap instead of clone — O(1) vs O(n) environment copy
-                let mut call_env = Environment::with_parent((*closure).clone());
+                let mut call_env = Environment::with_shared_parent(Rc::clone(&closure));
                 for (param, value) in params.iter().zip(padded) {
                     call_env.define(param.clone(), value);
                 }
@@ -178,7 +178,7 @@ impl Evaluator {
         while padded.len() < params.len() {
             padded.push(Value::Null);
         }
-        let mut call_env = Environment::with_parent((*closure).clone());
+        let mut call_env = Environment::with_shared_parent(Rc::clone(&closure));
         for (param, value) in params.iter().zip(padded) {
             call_env.define(param.clone(), value);
         }
@@ -257,7 +257,7 @@ impl Evaluator {
                     call_site_file: self.current_file_name(),
                 });
                 let saved_env = self.environment.clone();
-                self.environment = Environment::with_parent((*closure).clone());
+                self.environment = Environment::with_shared_parent(Rc::clone(&closure));
 
                 // Define function in its own scope for recursion
                 if func_name != "<anonymous>" {

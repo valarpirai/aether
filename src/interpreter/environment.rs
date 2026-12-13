@@ -2,6 +2,7 @@
 
 use super::value::Value;
 use std::collections::HashMap;
+use std::rc::Rc;
 
 /// Runtime error types
 #[derive(Debug, Clone, PartialEq)]
@@ -229,8 +230,9 @@ pub struct StackFrame {
 pub struct Environment {
     /// Variable bindings in this scope
     values: HashMap<String, Value>,
-    /// Parent environment (for nested scopes)
-    parent: Option<Box<Environment>>,
+    /// Parent environment (for nested scopes). Shared so that creating a call
+    /// scope is O(1); writes go through `Rc::make_mut` (copy-on-write).
+    parent: Option<Rc<Environment>>,
 }
 
 impl Environment {
@@ -244,9 +246,17 @@ impl Environment {
 
     /// Create a new environment with a parent scope
     pub fn with_parent(parent: Environment) -> Self {
+        Self::with_shared_parent(Rc::new(parent))
+    }
+
+    /// Create a new environment that shares `parent` without copying it.
+    ///
+    /// @param parent shared parent scope, usually a function's captured closure
+    /// @return a fresh empty scope whose lookups fall through to `parent`
+    pub fn with_shared_parent(parent: Rc<Environment>) -> Self {
         Self {
             values: HashMap::new(),
-            parent: Some(Box::new(parent)),
+            parent: Some(parent),
         }
     }
 
@@ -273,7 +283,9 @@ impl Environment {
 
     /// Take the parent environment, leaving None in its place
     pub fn take_parent(&mut self) -> Option<Environment> {
-        self.parent.take().map(|b| *b)
+        self.parent
+            .take()
+            .map(|rc| Rc::try_unwrap(rc).unwrap_or_else(|shared| (*shared).clone()))
     }
 
     /// Set an existing variable's value (searches parent scopes)
@@ -282,7 +294,7 @@ impl Environment {
             self.values.insert(name.to_string(), value);
             Ok(())
         } else if let Some(parent) = &mut self.parent {
-            parent.set(name, value)
+            Rc::make_mut(parent).set(name, value)
         } else {
             Err(RuntimeError::UndefinedVariable(name.to_string()))
         }
