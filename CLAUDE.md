@@ -147,6 +147,9 @@ Full details: **[DEVELOPMENT.md — Post-Feature Checklist](docs/dev/DEVELOPMENT
 | [FFI_PLUGIN_SYSTEM.md](docs/dev/FFI_PLUGIN_SYSTEM.md) | Plugin protocol, type mapping, status |
 | [DEBUGGER.md](docs/dev/DEBUGGER.md) | Debugger implementation |
 | [GITHUB_PAGES.md](docs/dev/GITHUB_PAGES.md) | Publishing the docs site |
+| [LEARNING_START.md](docs/dev/LEARNING_START.md) | Learning path 1: read the core pipeline |
+| [LEARNING_PROGRESS.md](docs/dev/LEARNING_PROGRESS.md) | Learning path 2: features and tools |
+| [LEARNING_MASTER.md](docs/dev/LEARNING_MASTER.md) | Learning path 3: runtime, profiling, design critique |
 
 ## Documentation Maintenance
 

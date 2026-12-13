@@ -182,6 +182,9 @@ Start here if you want to extend the language, fix a bug, or understand how the 
 | [Async I/O Architecture](dev/ASYNC_IO.md) | IoPool, EventLoopQueue, TCP dispatch loop, await vs .then() |
 | [TCP/UDP Internals](dev/TCP_UDP.md) | mio I/O loop, state types, channels, SIGINT, UDP design |
 | [Backlog](dev/BACKLOG.md) | Planned features and open design questions |
+| [Learning Path: Start](dev/LEARNING_START.md) | Learn language building: read the lexer, parser, and evaluator in order |
+| [Learning Path: Progress](dev/LEARNING_PROGRESS.md) | Language features, then the checker, formatter, and other tools |
+| [Learning Path: Master](dev/LEARNING_MASTER.md) | Memory, concurrency, then measuring and improving the interpreter |
 
 ## What's Working
 

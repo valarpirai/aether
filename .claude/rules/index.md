@@ -14,4 +14,5 @@ Load the rule for the task at hand. Each file is self-contained.
 | Adding a builtin/stdlib name or new AST node | `.claude/rules/update-checker.md` |
 | Writing or fixing tests | `.claude/rules/write-tests.md` |
 | Updating documentation after a feature | `.claude/rules/update-docs.md` |
+| Creating a new documentation file | `.claude/rules/create-doc.md` |
 | Writing any `.rs` file | `.claude/rules/rust-style.md` |
