@@ -167,3 +167,24 @@ fn test_null_coalesce() {
     let src = "let x = a ?? b\n";
     assert_eq!(fmt(src), src);
 }
+
+// Logical operators must print as `&&` / `||` so the output re-parses
+#[test]
+fn test_logical_and_or_symbols() {
+    assert_eq!(fmt("let x = a&&b\n"), "let x = a && b\n");
+    assert_eq!(fmt("let x = a||b\n"), "let x = a || b\n");
+}
+
+#[test]
+fn test_logical_precedence_and_idempotent() {
+    let src = "let x = a || b && c\n";
+    assert_eq!(fmt(src), src);
+    let grouped = "let x = (a || b) && c\n";
+    assert_eq!(fmt(grouped), grouped);
+}
+
+#[test]
+fn test_logical_output_reparses() {
+    let once = fmt("fn main() {\n    if (a&&b||c) {\n        println(1)\n    }\n}\n");
+    assert_eq!(fmt(&once), once);
+}
