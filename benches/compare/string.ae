@@ -1,0 +1,12 @@
+// Build, join and split 50k strings — measures string alloc/concat/split.
+fn main() {
+    let items = []
+    let i = 0
+    while (i < 50000) {
+        items.push("item" + str(i))
+        i = i + 1
+    }
+    let joined = join(items, ",")
+    let parts = joined.split(",")
+    println(str(len(parts)) + " " + str(len(joined)))
+}
