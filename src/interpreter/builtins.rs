@@ -2,6 +2,7 @@
 
 use std::cell::RefCell;
 use std::collections::HashSet;
+use std::fmt::Write as _;
 use std::rc::Rc;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
@@ -56,6 +57,51 @@ pub fn builtin_len(args: &[Value]) -> Result<Value, RuntimeError> {
             got: other.type_name().to_string(),
         }),
     }
+}
+
+/// Built-in function: join(array, separator)
+/// Joins the string form of each element, separated by `separator`, in one pass.
+///
+/// @param args `[array, separator]`; a non-string separator is stringified
+/// @return the joined string, or a type or arity error
+pub fn builtin_join(args: &[Value]) -> Result<Value, RuntimeError> {
+    if args.len() != 2 {
+        return Err(RuntimeError::ArityMismatch {
+            expected: 2,
+            got: args.len(),
+        });
+    }
+
+    let Value::Array(items) = &args[0] else {
+        return Err(RuntimeError::TypeError {
+            expected: "array".to_string(),
+            got: args[0].type_name().to_string(),
+        });
+    };
+
+    let separator_owned;
+    let separator: &str = match &args[1] {
+        Value::String(s) => s.as_str(),
+        other => {
+            separator_owned = format!("{}", other);
+            &separator_owned
+        }
+    };
+
+    let mut out = String::new();
+    for (index, item) in items.borrow().iter().enumerate() {
+        if index > 0 {
+            out.push_str(separator);
+        }
+        match item {
+            Value::String(s) => out.push_str(s),
+            other => {
+                // Writing to a String cannot fail.
+                let _ = write!(out, "{}", other);
+            }
+        }
+    }
+    Ok(Value::string(out))
 }
 
 /// Built-in function: type(value)

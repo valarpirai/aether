@@ -27,7 +27,6 @@ Most standard library functions are available automatically — no import needed
 | `sum` | math | `sum(array)` → number |
 | `clamp` | math | `clamp(value, min_val, max_val)` → number |
 | `sign` | math | `sign(n)` → -1, 0, or 1 |
-| `join` | string | `join(array, separator)` → string |
 | `repeat` | string | `repeat(string, n)` → string |
 | `reverse` | string | `reverse(string)` → string |
 | `starts_with` | string | `starts_with(string, prefix)` → bool |
@@ -301,13 +300,6 @@ tan(pi / 4.0)  // 1.0
 ```
 
 ## String (`string.ae`)
-
-### join(array, separator)
-
-```aether
-join(["hello", "world"], " ")  // "hello world"
-join(["a", "b", "c"], ", ")    // "a, b, c"
-```
 
 ### repeat(string, n)
 

@@ -27,6 +27,7 @@ Every name on this page is also registered in the `BUILTINS` slice in
 | `input` | `input([prompt])` | string — one line from stdin |
 | `type` | `type(value)` | string — `int`, `float`, `string`, `bool`, `null`, `array`, `dict`, `set`, `function`, … |
 | `len` | `len(value)` | int — length of string, array, dict, or set |
+| `join` | `join(array, separator)` | string — string form of each element, separated by `separator` |
 | `int` | `int(value[, base])` | int — parses with `base` when given (e.g. `int("ff", 16)` → 255) |
 | `float` | `float(value)` | float |
 | `str` | `str(value)` | string |
@@ -130,6 +131,18 @@ type(Point { x: 1, y: 2 })      // "Point"
 
 Length of a string (characters), array, dict (number of keys), or set. Raises on
 other types.
+
+### join(array, separator)
+
+Joins the string form of each element with `separator`. It builds the result in
+one pass, so it stays fast on large arrays. Raises if the first argument is not
+an array.
+
+```aether
+join(["hello", "world"], " ")  // "hello world"
+join([1, 2, 3], "-")           // "1-2-3"
+join([], ",")                  // ""
+```
 
 ### int(value[, base]) / float(value) / str(value) / bool(value)
 

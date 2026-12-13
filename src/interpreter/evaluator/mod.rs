@@ -417,6 +417,15 @@ impl Evaluator {
             },
         );
 
+        self.environment.define(
+            "join".to_string(),
+            Value::BuiltinFn {
+                name: "join".to_string(),
+                arity: 2,
+                func: builtins::builtin_join,
+            },
+        );
+
         // Type conversions
         self.environment.define(
             "int".to_string(),

@@ -106,7 +106,7 @@ aether/
 | **Pattern matching** | `match` statement — literals, wildcard `_`, binding, or-patterns `\|`, enum variant patterns |
 | **Destructuring** | `let [a, b, ...rest] = arr`, `let {host, port: p = 5432} = dict` — array/dict, rest, rename, defaults |
 | **Functions** | declarations, expressions, closures, optional params, recursion (default depth limit 100, override with `AETHER_CALL_DEPTH`) |
-| **Strings** | indexing, interpolation `${expr}`, slicing `str[1:3]`, spread `[...arr]`, upper/lower/trim/split |
+| **Strings** | indexing, interpolation `${expr}`, slicing `str[1:3]`, spread `[...arr]`, upper/lower/trim/split, `join(array, sep)` (builtin) |
 | **Collections** | array (push/pop/sort/concat/slice/spread), dict (keys/values/contains), set (union/intersection/difference/subset); reference semantics for array/dict/struct; `==` is identity; `.equals()` depth-1 structural; `copy()` depth-1 shallow clone; `id()` for object identity |
 | **Error handling** | try/catch/finally/throw; `e.message`, `e.stack_trace`; stack frames include filename and line number |
 | **Modules** | `import mod`, `from mod import fn`, `import mod as alias`; filesystem + embedded stdlib |
