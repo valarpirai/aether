@@ -250,6 +250,10 @@ impl Evaluator {
             (Value::Instance { fields: fa, .. }, Value::Instance { fields: fb, .. }) => {
                 Rc::ptr_eq(fa, fb)
             }
+            // Network handles compare by identity, like arrays and dicts.
+            (Value::TcpServer(a), Value::TcpServer(b)) => Rc::ptr_eq(a, b),
+            (Value::TcpConnection(a), Value::TcpConnection(b)) => Rc::ptr_eq(a, b),
+            (Value::UdpSocket(a), Value::UdpSocket(b)) => Rc::ptr_eq(a, b),
             (
                 Value::EnumVariant {
                     type_name: ta,

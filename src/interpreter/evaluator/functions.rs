@@ -1070,7 +1070,8 @@ impl Evaluator {
         });
 
         loop {
-            if SIGINT_COUNT.load(Ordering::Relaxed) >= 2 {
+            // UDP has no connections to drain, so one Ctrl+C stops the server.
+            if SIGINT_COUNT.load(Ordering::Relaxed) >= 1 {
                 break;
             }
 
